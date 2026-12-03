@@ -35,7 +35,7 @@ public class SubscriptionService {
 		if (this.subscribers.contains(user)){
 			throw new ExistingUserException();
 		}
-		if (user.getDelivery() == Delivery.LOCAL && user.getEmail() == null){
+		if (user.getDelivery() != Delivery.LOCAL && user.getEmail() == null){
 			throw new UserDoesNotHaveEmailException();
 		}
 		this.subscribers.add(user);
@@ -69,7 +69,7 @@ public class SubscriptionService {
 		for (User user : subscribers) {
 			if (user.getDelivery() == Delivery.LOCAL) {
 				user.saveMessage(message);
-			} else if (user.getDelivery() == Delivery.EMAIL) {
+			} else if (user.getDelivery() == Delivery.DO_NOT_DELIVER) {
 				Message messageBody = new Message(10, "Ha perdido ud. un mensaje");
 				emailService.sendMessage(user, messageBody);
 				n_deletes++;
